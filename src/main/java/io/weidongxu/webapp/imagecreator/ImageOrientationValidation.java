@@ -6,10 +6,10 @@ import java.util.Set;
 public class ImageOrientationValidation {
 
     private static final String AUTO_SIZE = "auto";
-    private static final String LANDSCAPE_SIZE = "3264x2448";
-    private static final String LANDSCAPE_PREVIEW_SIZE = "1440x1088";
-    private static final String PORTRAIT_SIZE = "2448x3264";
-    private static final String PORTRAIT_PREVIEW_SIZE = "1088x1440";
+    private static final String LANDSCAPE_SIZE = "3504x2336";
+    private static final String LANDSCAPE_PREVIEW_SIZE = "1440x960";
+    private static final String PORTRAIT_SIZE = "2336x3504";
+    private static final String PORTRAIT_PREVIEW_SIZE = "960x1440";
     private static final String SQUARE_SIZE = "2880x2880";
     private static final String SQUARE_PREVIEW_SIZE = "1440x1440";
     private static final Set<String> ORIENTATIONS =

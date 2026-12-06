@@ -189,7 +189,7 @@ class ImageControllerTests {
         validation.orientation_matches = true;
         validation.orientation_confidence = "high";
         validation.orientation_reason = "The prompt requests a vertical composition.";
-        validation.resolved_size = "1088x1440";
+        validation.resolved_size = "960x1440";
         validation.input_image_intent = "generation";
         validation.minimum_input_images = 0;
         validation.provided_input_images = 0;
@@ -210,7 +210,7 @@ class ImageControllerTests {
 
         assertThat(response.getStatusCode().value()).isEqualTo(202);
         verify(generation).generateImage(
-                anyString(), eq("gpt-image-2"), eq("vertical poster"), eq("1088x1440"),
+                anyString(), eq("gpt-image-2"), eq("vertical poster"), eq("960x1440"),
                 isNull(), isNull(), isNull(), eq("png"), eq(1));
     }
 }

@@ -216,8 +216,8 @@
   <label>Size</label>
   <select id="size">
     <option value="auto" selected>Auto (aspect ratio from prompt)</option>
-    <option value="3264x2448">3264 × 2448 (4:3 landscape)</option>
-    <option value="2448x3264">2448 × 3264 (3:4 portrait)</option>
+    <option value="3504x2336">3504 × 2336 (3:2 landscape)</option>
+    <option value="2336x3504">2336 × 3504 (2:3 portrait)</option>
     <option value="2880x2880">2880 × 2880 (1:1 square)</option>
     <option value="3840x2160">3840 × 2160 (16:9 / 4K)</option>
     <option value="2160x3840">2160 × 3840 (9:16)</option>
@@ -734,7 +734,7 @@ async function startGeneration() {
   formData.append('prompt', prompt);
   formData.append('model', document.getElementById('model').value);
   const PREVIEW_SIZES = {
-    '3264x2448': '1440x1088', '2448x3264': '1088x1440',
+    '3504x2336': '1440x960', '2336x3504': '960x1440',
     '2880x2880': '1440x1440',
     '3840x2160': '1440x816', '2160x3840': '816x1440',
   };

@@ -1,6 +1,8 @@
 package io.weidongxu.webapp.imagecreator;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -36,22 +38,22 @@ class ImageOrientationValidationTests {
         assertThat(ImageOrientationValidation.selectedOrientation("2880x2880")).isEqualTo("square");
     }
 
-    @Test
-    void resolvesHighConfidenceAutoSizeForPreviewAndFullGeneration() {
-        ImageOrientationValidation portrait = modelResult("portrait", "high");
-        ImageOrientationValidation landscape = modelResult("landscape", "high");
-        ImageOrientationValidation square = modelResult("square", "high");
+    @ParameterizedTest
+    @CsvSource({
+            "portrait, true, 960x1440",
+            "portrait, false, 2336x3504",
+            "landscape, true, 1440x960",
+            "landscape, false, 3504x2336",
+            "square, true, 1440x1440"
+    })
+    void resolvesHighConfidenceAutoSizeForPreviewAndFullGeneration(
+            String orientation, boolean preview, String expectedSize) {
+        ImageOrientationValidation result = modelResult(orientation, "high");
 
-        ImageOrientationValidation.enforcePolicy(portrait, "auto", true);
-        ImageOrientationValidation.enforcePolicy(landscape, "auto", false);
-        ImageOrientationValidation.enforcePolicy(square, "auto", true);
+        ImageOrientationValidation.enforcePolicy(result, "auto", preview);
 
-        assertThat(portrait.resolved_size).isEqualTo("1088x1440");
-        assertThat(portrait.size_selection_required).isFalse();
-        assertThat(landscape.resolved_size).isEqualTo("3264x2448");
-        assertThat(landscape.size_selection_required).isFalse();
-        assertThat(square.resolved_size).isEqualTo("1440x1440");
-        assertThat(square.size_selection_required).isFalse();
+        assertThat(result.resolved_size).isEqualTo(expectedSize);
+        assertThat(result.size_selection_required).isFalse();
     }
 
     @Test
