@@ -95,7 +95,7 @@ public class OpenAIService {
               portrait or wide/panoramic landscape.
             - Use "unspecified" when the prompt does not clearly imply a canvas orientation.
             - Explicit dimensions, aspect ratios, and horizontal/vertical terms take precedence
-              over photographic genre terms. For example, "4:3 horizontal close portrait" is
+              over photographic genre terms. For example, "3:2 horizontal close portrait" is
               landscape; "portrait" describes the subject or genre in that phrase.
             - Do not infer portrait merely because a person is the subject.
 
